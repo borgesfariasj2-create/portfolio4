@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Gastronomia Premium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0d0a08;
+      --bg-2: #15100c;
+      --gold: #c7a15b;
+      --gold-light: #e3c986;
+      --text: #f5efe4;
+      --muted: #a89b88;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .04;
+      z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 30px 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: .5s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 18px 7vw;
+      background: rgba(13,10,8,.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: "Cinzel", serif;
+      font-size: 26px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: .3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: .4s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      border: 1px solid rgba(199,161,91,.45);
+      color: var(--gold);
+      background: transparent;
+      padding: 16px 28px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .45s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 0;
+      background: var(--gold);
+      transition: .45s ease;
+      z-index: -1;
+    }
+
+    .btn:hover {
+      color: #090706;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 60px rgba(199,161,91,.18);
+    }
+
+    .btn:hover::before {
+      height: 100%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 140px 7vw 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(13,10,8,.45), rgba(13,10,8,.72), var(--bg)),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85") center/cover;
+      transform: scale(1.08);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.18); }
+    }
+
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: .45;
+      animation: float 7s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: rgba(199,161,91,.22);
+      top: 18%;
+      left: 8%;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: rgba(130,62,28,.25);
+      right: 4%;
+      bottom: 8%;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes float {
+      from { transform: translate3d(0,0,0); }
+      to { transform: translate3d(40px,-35px,0); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 1100px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border: 1px solid rgba(199,161,91,.25);
+      background: rgba(13,10,8,.38);
+      backdrop-filter: blur(16px);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 34px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 20px var(--gold);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .45; transform: scale(.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    h1, h2, h3 {
+      font-family: "Cinzel", serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(48px, 9vw, 132px);
+      line-height: .96;
+      letter-spacing: -4px;
+      margin-bottom: 34px;
+    }
+
+    h1 em, h2 em {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-filled {
+      background: var(--gold);
+      color: #090706;
+      box-shadow: 0 20px 70px rgba(199,161,91,.22);
+    }
+
+    .scroll-line {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,.45);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .scroll-line span:last-child {
+      width: 1px;
+      height: 64px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line span:last-child::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      width: 100%;
+      height: 40%;
+      background: #fff;
+      animation: scrollMove 1.4s linear infinite;
+    }
+
+    @keyframes scrollMove {
+      to { top: 100%; }
+    }
+
+    section {
+      position: relative;
+      padding: 150px 7vw;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+    }
+
+    .image-frame {
+      position: relative;
+      padding: 18px;
+      border: 1px solid var(--border);
+      transform-style: preserve-3d;
+    }
+
+    .image-frame::before,
+    .image-frame::after {
+      content: "";
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-color: rgba(199,161,91,.45);
+    }
+
+    .image-frame::before {
+      top: 0;
+      left: 0;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .image-frame::after {
+      right: 0;
+      bottom: 0;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 620px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(.9) contrast(1.05);
+      transition: 1.4s ease;
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.04);
+      filter: saturate(1.15) contrast(1.1);
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 100px rgba(0,0,0,.28);
+    }
+
+    .quote-card {
+      position: absolute;
+      right: -60px;
+      bottom: -50px;
+      width: 300px;
+      padding: 32px;
+    }
+
+    .quote-card strong {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 24px;
+      color: var(--gold);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .quote-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .section-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 10px;
+      margin-bottom: 26px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5.5vw, 76px);
+      line-height: 1.05;
+      margin-bottom: 34px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 46px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 30px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+      transition: .5s ease;
+    }
+
+    .feature:hover {
+      transform: translateX(12px);
+    }
+
+    .feature-line {
+      width: 50px;
+      height: 1px;
+      background: rgba(199,161,91,.4);
+      margin-top: 12px;
+      transition: .4s ease;
+    }
+
+    .feature:hover .feature-line {
+      width: 80px;
+      background: var(--gold);
+    }
+
+    .feature h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .menu-section {
+      background: #090706;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .center {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 100px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+      perspective: 1200px;
+    }
+
+    .menu-card {
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: .7s cubic-bezier(.16,1,.3,1);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-24px) rotateX(4deg) rotateY(-4deg);
+    }
+
+    .menu-img {
+      height: 520px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .menu-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.78), transparent 55%);
+      transition: .5s ease;
+    }
+
+    .menu-card:hover .menu-img::after {
+      background: linear-gradient(to top, rgba(0,0,0,.45), transparent 60%);
+    }
+
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.12);
+      transition: 1.5s ease;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1);
+    }
+
+    .menu-info {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .menu-info h3 {
+      font-size: 26px;
+      transition: .3s ease;
+    }
+
+    .menu-card:hover h3 {
+      color: var(--gold);
+    }
+
+    .menu-info span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .menu-desc {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 86px;
+      z-index: 2;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: .5s ease;
+      color: rgba(255,255,255,.82);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+
+    .menu-card:hover .menu-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .atmosphere {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(0,0,0,.52), rgba(0,0,0,.64)),
+        url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=85") center/cover fixed;
+    }
+
+    .atmosphere h2 {
+      max-width: 950px;
+      margin: 0 auto;
+      color: white;
+      text-shadow: 0 20px 60px rgba(0,0,0,.7);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 80px;
+    }
+
+    .stat {
+      padding: 38px 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.025);
+      backdrop-filter: blur(18px);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 44px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: rgba(199,161,91,.12);
+      filter: blur(120px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .cta-box {
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 90px 70px;
+      position: relative;
+    }
+
+    .cta-box::before,
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(199,161,91,.7), transparent);
+    }
+
+    .cta-box::before {
+      top: 0;
+    }
+
+    .cta-box::after {
+      bottom: 0;
+      opacity: .45;
+    }
+
+    footer {
+      background: #050403;
+      border-top: 1px solid var(--border);
+      padding: 80px 7vw 40px;
+      color: var(--muted);
+    }
+
+    footer .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 70px;
+    }
+
+    footer p {
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    footer h4 {
+      color: var(--text);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    footer ul {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s cubic-bezier(.16,1,.3,1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: .12s; }
+    .delay-2 { transition-delay: .24s; }
+    .delay-3 { transition-delay: .36s; }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      section {
+        padding: 110px 6vw;
+      }
+
+      .section-grid,
+      .menu-grid,
+      .stats,
+      footer .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .image-frame img,
+      .menu-img {
+        height: 420px;
+      }
+
+      .quote-card {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .cta-box {
+        padding: 60px 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar" id="navbar">
+    <a href="#" class="logo">Aura<span>.</span></a>
+
+    <nav class="nav-links">
+      <a href="#experiencia">A Experiência</a>
+      <a href="#menu">O Menu</a>
+      <a href="#ambiente">Ambiente</a>
+      <a href="#reservas">Reservas</a>
+    </nav>
+
+    <a href="#reservas" class="btn">Solicitar Proposta</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" data-parallax="-0.15"></div>
+      <div class="floating-orb orb-1"></div>
+      <div class="floating-orb orb-2"></div>
+
+      <div class="hero-content reveal active">
+        <div class="eyebrow">Design para Alta Gastronomia</div>
+
+        <h1>
+          A primeira garfada<br>
+          <em>acontece com os olhos.</em>
+        </h1>
+
+        <p>
+          Criamos experiências digitais imersivas para restaurantes autorais, rooftops e bares premium que precisam transformar desejo em reserva.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#reservas" class="btn btn-filled">Solicitar Website Demo</a>
+          <a href="#experiencia" class="btn">Explorar Experiência</a>
+        </div>
+      </div>
+
+      <div class="scroll-line">
+        <span>Scroll para degustar</span>
+        <span></span>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="section-grid">
+        <div class="image-frame reveal">
+          <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=1000&q=85" alt="Vinho sendo servido">
+          <div class="quote-card glass-card">
+            <strong>"A textura do som."</strong>
+            <p>O tilintar das taças, a luz baixa e o ritual do serviço viram percepção de valor antes da primeira reserva.</p>
+          </div>
+        </div>
+
+        <div class="reveal delay-1">
+          <span class="section-label">A Jornada do Cliente</span>
+          <h2>Transforme visitantes em <em>convidados de honra.</em></h2>
+
+          <p class="section-text">
+            Seu salão pode ser impecável, mas se o site parece comum, a experiência começa com ruído. Criamos páginas que vendem atmosfera, exclusividade e desejo.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <div class="feature-line"></div>
+              <div>
+                <h3>Imersão Sensorial</h3>
+                <p>Movimento, imagem e narrativa para transmitir o mesmo padrão do ambiente físico.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-line"></div>
+              <div>
+                <h3>Reserva Sem Fricção</h3>
+                <p>Chamadas claras para WhatsApp, reserva, evento privado ou menu degustação.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-line"></div>
+              <div>
+                <h3>Percepção Premium</h3>
+                <p>Uma vitrine digital que permite cobrar mais, atrair melhores clientes e elevar a marca.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="center reveal">
+        <span class="section-label">Amostra de Portfólio</span>
+        <h2>Apresentação que <em>desperta o paladar.</em></h2>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card reveal delay-1">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85" alt="Prato premium">
+            <p class="menu-desc">Emulsão cítrica, textura crocante e finalização de salão.</p>
+          </div>
+          <div class="menu-info">
+            <h3>Caviar & Ostras</h3>
+            <span>R$ 480</span>
+          </div>
+        </article>
+
+        <article class="menu-card reveal delay-2">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=900&q=85" alt="Carne premium">
+            <p class="menu-desc">Marmorização intensa, molho reduzido e trufas frescas.</p>
+          </div>
+          <div class="menu-info">
+            <h3>Wagyu A5</h3>
+            <span>R$ 750</span>
+          </div>
+        </article>
+
+        <article class="menu-card reveal delay-3">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="Sobremesa fina">
+            <p class="menu-desc">Sobremesa autoral, finalização dourada e experiência memorável.</p>
+          </div>
+          <div class="menu-info">
+            <h3>Esferas de Ouro</h3>
+            <span>R$ 220</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ambiente" class="atmosphere">
+      <div class="reveal">
+        <span class="section-label">O Ambiente</span>
+        <h2>Um portal digital para o seu <em>santuário gastronômico.</em></h2>
+
+        <div class="stats">
+          <div class="stat">
+            <strong data-count="38">0</strong>
+            <span>Mais reservas diretas</span>
+          </div>
+          <div class="stat">
+            <strong data-count="7">0</strong>
+            <span>Dias para lançar</span>
+          </div>
+          <div class="stat">
+            <strong data-count="100">0</strong>
+            <span>Mobile first</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservas" class="cta">
+      <div class="cta-box glass-card reveal">
+        <span class="section-label">Eleve seu Posicionamento</span>
+
+        <h2>
+          Seu restaurante<br>
+          <em>merece esta vitrine.</em>
+        </h2>
+
+        <p class="section-text">
+          Desenvolvemos experiências digitais de altíssimo padrão para restaurantes, bares rooftops e grupos de hospitalidade. Aumente reservas diretas e valorize sua marca.
+        </p>
+
+        <a href="#" class="btn btn-filled">Solicitar Orçamento</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">Aura<span>.</span></a>
+        <p>
+          Design de alta conversão para o mercado de hospitalidade de luxo. Elevando a experiência antes mesmo do cliente sentar à mesa.
+        </p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#experiencia">A Experiência</a></li>
+          <li><a href="#menu">O Menu</a></li>
+          <li><a href="#ambiente">Ambiente</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#">hello@auradigital.com</a></li>
+          <li><a href="#">+55 11 99999-9999</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p>© 2026 Aura Digital. Mockup Demo.</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+
+      document.querySelectorAll("[data-parallax]").forEach((el) => {
+        const speed = Number(el.dataset.parallax);
+        el.style.transform = `translateY(${window.scrollY * speed}px) scale(1.12)`;
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+
+          entry.target.querySelectorAll("[data-count]").forEach((counter) => {
+            if (counter.dataset.done) return;
+
+            counter.dataset.done = "true";
+            const target = Number(counter.dataset.count);
+            let current = 0;
+            const step = Math.ceil(target / 70);
+
+            const interval = setInterval(() => {
+              current += step;
+
+              if (current >= target) {
+                current = target;
+                clearInterval(interval);
+              }
+
+              counter.textContent = target === 100 ? current + "%" : "+" + current + "%";
+              if (target === 7) counter.textContent = current;
+            }, 24);
+          });
+        }
+      });
+    }, {
+      threshold: 0.16
+    });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
